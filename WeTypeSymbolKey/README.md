@@ -18,13 +18,16 @@
 
 ## 构建
 
-需要 JDK 17、Android Platform 35 和 Build Tools 35。上级目录的 `build_wetype_symbolkey.sh` 是本次使用的无 Gradle 构建脚本。
+需要 JDK 17、Android Platform 35 和 Build Tools 35。上级目录的 `build_wetype_symbolkey.sh` 是本次使用的无 Gradle 构建脚本，首次构建会自动下载 libxposed API 102 的 AAR。
 
 ## LSPosed
 
-1. 安装 APK。
-2. 在 LSPosed 中启用“微信符号键”。
-3. 作用域只勾选微信输入法。
-4. 强制停止微信输入法后重新唤起键盘。
+本版本使用 libxposed API 102 现代入口，模块元数据位于：
+
+- `META-INF/xposed/module.prop`
+- `META-INF/xposed/java_init.list`
+- `META-INF/xposed/scope.list`
+
+需要支持 API 102 的 LSPosed 实现。安装后在 LSPosed 中启用“微信符号键”，作用域固定为微信输入法，然后强制停止微信输入法并重新唤起键盘。
 
 如果微信输入法热更新改变了布局字段或动作码，需要按新版本重新适配。
