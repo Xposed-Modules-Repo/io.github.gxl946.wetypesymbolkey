@@ -68,7 +68,10 @@ final class LayoutTransformer {
             emoji.put("drawerType", repeatedString("normalType", variants));
             emoji.put("mainText", repeatedString("符", variants));
             emoji.put("mainTextSize", repeatedInt(44, variants));
-            emoji.put("isVisible", repeatedBoolean(true, variants));
+            // 显隐交给微信输入法自己控制：它在初始化/设置变更时按
+            // “键盘上显示表情键”开关把 id=emoji 设可见或隐藏，并在隐藏时
+            // 让数字键跨两列铺开。这里若强制 isVisible=true 就会和展开的
+            // 数字键重叠。保留 JSON 原值（默认隐藏）即可跟随设置。
             emoji.remove("imgSrc");
             emoji.remove("imgSrcPressed");
             changed = true;
@@ -105,14 +108,6 @@ final class LayoutTransformer {
     }
 
     private static JSONArray repeatedInt(int value, int count) {
-        JSONArray array = new JSONArray();
-        for (int i = 0; i < count; i++) {
-            array.put(value);
-        }
-        return array;
-    }
-
-    private static JSONArray repeatedBoolean(boolean value, int count) {
         JSONArray array = new JSONArray();
         for (int i = 0; i < count; i++) {
             array.put(value);

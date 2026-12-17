@@ -6,7 +6,7 @@ export ROOT
 JDK="${JDK_HOME:-$ROOT/jdk-17.0.2}"
 PROJ="$ROOT/WeTypeSymbolKey"
 BUILD="$ROOT/build"
-OUT="$ROOT/WeTypeSymbolKey-1.0.3.apk"
+OUT="$ROOT/WeTypeSymbolKey-1.0.4.apk"
 KEYSTORE="$ROOT/wetype-symbolkey.keystore"
 LIB_DIR="$ROOT/libxposed-api"
 LIB_API_JAR="$LIB_DIR/api-102.0.0.jar"

@@ -4,6 +4,8 @@
 
 在 26 键全键盘（QWERTY/T26）中，把原表情键替换为符号面板入口，按键文字显示为“符”。不修改九宫格/T9 布局，也不重打包微信输入法。
 
+符键显隐跟随微信输入法“键盘上显示表情键”设置：开启时显示“符”；隐藏表情键时“符”一起隐藏，数字键正常恢复宽键铺开，不再重叠。
+
 ## 安装
 
 1. 从 [Releases](https://github.com/Xposed-Modules-Repo/io.github.gxl946.wetypesymbolkey/releases) 下载并安装 APK。
